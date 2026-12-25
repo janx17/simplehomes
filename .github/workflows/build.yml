@@ -1,3 +1,4 @@
+
 name: build
 on: [push, workflow_dispatch]
 jobs:
@@ -9,8 +10,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - run: bash gradlew build
+      - name: Build mod
+        run: bash gradlew build
+        working-directory: homes
       - uses: actions/upload-artifact@v4
         with:
           name: simplehomes
-          path: build/libs/*.jar
+          path: homes/build/libs/*.jar
+
